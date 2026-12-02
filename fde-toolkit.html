@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="My collection of practical tools, articles, and templates for Forward Deployed Engineering and applied GenAI work.">
+    <meta property="og:title" content="The FDE Toolkit | Darsh Kodwani">
+    <meta property="og:description" content="Practical tools, articles, and reference templates I use for Forward Deployed Engineering and applied GenAI delivery.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.darshkodwani.com/fde-toolkit.html">
+    <meta property="og:image" content="https://www.darshkodwani.com/Images/DK_new.jpg">
+    <title>Darsh | The FDE Toolkit</title>
+    <link rel="icon" type="image/" href="Images/favicon.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/slick-theme.css">
+    <link rel="stylesheet" href="css/site-shell.css">
+    <link rel="stylesheet" href="css/content-pages.css">
+    <link rel="stylesheet" href="css/fde-toolkit.css">
+    <script src="assets/js/site-shell.js" defer></script>
+</head>
+
+<body class="slick-theme">
+
+    <video class="bg-video" autoplay muted loop playsinline webkit-playsinline>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+            <a class="site-nav__brand" href="index.html">
+                <span class="site-nav__brand-mark">DK</span>
+                <span class="site-nav__brand-text">Darsh Kodwani</span>
+            </a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="icon-moon">☾</span><span class="icon-sun">☀</span></button>
+            <button class="site-nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="site-nav__links">
+                <a class="site-nav__link" href="index.html">Home</a>
+                <a class="site-nav__link" href="about_me.html">About</a>
+                <a class="site-nav__link" href="research.html">Research</a>
+                <a class="site-nav__link" href="teaching.html">Teaching</a>
+                <a class="site-nav__link" href="media.html">Media</a>
+                <a class="site-nav__link" href="fde-toolkit.html">FDE Toolkit</a>
+                <a class="site-nav__link" href="agent.html">Ask My AI</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-wrap page-stack">
+        <section class="page-hero toolkit-hero reveal">
+            <div class="page-copy">
+                <div class="page-kicker">FDE Toolkit</div>
+                <h1 class="page-title">The FDE Toolkit</h1>
+                <p class="page-lead">This is my collection of practical tools, notes, articles, and templates for Forward Deployed Engineering and applied GenAI work. I am building out the calculators, checklists, and guides I use to take customer projects from first discovery meeting to production.</p>
+                <div class="toolkit-pill-row" aria-label="Toolkit summary">
+                    <span class="toolkit-pill"><strong>11</strong> Interactive Tools</span>
+                    <span class="toolkit-pill toolkit-pill--articles"><strong>4</strong> Articles &amp; Blogs</span>
+                    <span class="toolkit-pill toolkit-pill--reference"><strong>4</strong> Reference &amp; Templates</span>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="hero-badge">
+                    <strong>Built from client work</strong>
+                    <p>Every item comes from real scoping sessions, architecture reviews, evaluation runs, and production handovers.</p>
+                </div>
+                <div class="hero-chip">
+                    <strong>Rollout status</strong>
+                    <p>All 19 items are mapped out below and marked as coming soon while I write, test, and publish each one.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-panel toolkit-filter-bar reveal" aria-label="Filter toolkit categories">
+            <div class="toolkit-filters" role="group" aria-label="Category filter">
+                <button type="button" class="toolkit-filter-btn is-active" data-filter="all" aria-pressed="true">
+                    All <span class="toolkit-filter-count">19</span>
+                </button>
+                <button type="button" class="toolkit-filter-btn" data-filter="tools" aria-pressed="false">
+                    Interactive Tools <span class="toolkit-filter-count">11</span>
+                </button>
+                <button type="button" class="toolkit-filter-btn" data-filter="articles" aria-pressed="false">
+                    Articles &amp; Blogs <span class="toolkit-filter-count">4</span>
+                </button>
+                <button type="button" class="toolkit-filter-btn" data-filter="reference" aria-pressed="false">
+                    Reference &amp; Templates <span class="toolkit-filter-count">4</span>
+                </button>
+            </div>
+            <p class="toolkit-filter-status" id="toolkitFilterStatus" aria-live="polite">Showing all 19 planned items</p>
+        </section>
+
+        <!-- Section 1: Interactive Tools (11) -->
+        <section class="page-panel toolkit-section reveal" id="interactive-tools" data-category="tools">
+            <div class="toolkit-section__header">
+                <div>
+                    <div class="section-subtitle">Hands-on calculators &amp; builders</div>
+                    <h2 class="section-title">Interactive Tools</h2>
+                </div>
+                <span class="toolkit-section__count">11 items</span>
+            </div>
+
+            <div class="toolkit-grid">
+                <!-- 1. GenAI TCO Estimator -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of GenAI TCO Estimator">
+                            <rect x="18" y="20" width="166" height="140" rx="10" class="tk-svg-panel"/>
+                            <text x="30" y="38" class="tk-svg-text">Cost Inputs</text>
+                            <text x="30" y="58" class="tk-svg-text-sm">Monthly tokens</text>
+                            <line x1="30" y1="68" x2="170" y2="68" class="tk-svg-line"/>
+                            <line x1="30" y1="68" x2="122" y2="68" class="tk-svg-line-accent"/>
+                            <circle cx="122" cy="68" r="4.5" class="tk-svg-accent-fill"/>
+                            <text x="30" y="92" class="tk-svg-text-sm">Hosting &amp; GPUs</text>
+                            <line x1="30" y1="102" x2="170" y2="102" class="tk-svg-line"/>
+                            <line x1="30" y1="102" x2="94" y2="102" class="tk-svg-line-accent2"/>
+                            <circle cx="94" cy="102" r="4.5" class="tk-svg-accent2-fill"/>
+                            <text x="30" y="126" class="tk-svg-text-sm">Eval &amp; ops team</text>
+                            <line x1="30" y1="136" x2="170" y2="136" class="tk-svg-line"/>
+                            <line x1="30" y1="136" x2="144" y2="136" class="tk-svg-line-accent"/>
+                            <circle cx="144" cy="136" r="4.5" class="tk-svg-accent3-fill"/>
+
+                            <rect x="196" y="42" width="106" height="118" rx="10" class="tk-svg-panel"/>
+                            <text x="208" y="60" class="tk-svg-text-sm">Est. Annual TCO</text>
+                            <text x="208" y="79" class="tk-svg-text-accent" style="font-size:13px;">$184k / yr</text>
+                            <rect x="208" y="94" width="20" height="46" rx="4" class="tk-svg-accent-soft"/>
+                            <rect x="236" y="108" width="20" height="32" rx="4" class="tk-svg-accent2-soft"/>
+                            <rect x="264" y="118" width="20" height="22" rx="4" class="tk-svg-accent3-soft"/>
+                            <text x="208" y="151" class="tk-svg-text-sm">Build</text>
+                            <text x="236" y="151" class="tk-svg-text-sm">API</text>
+                            <text x="264" y="151" class="tk-svg-text-sm">Ops</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">GenAI TCO Estimator</h3>
+                        <p class="toolkit-card__desc">Sit with a customer and estimate total cost of ownership for building and running a GenAI solution.</p>
+                    </div>
+                </article>
+
+                <!-- 2. Start RAGGING -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Start RAGGING architecture planner">
+                            <rect x="18" y="42" width="60" height="42" rx="8" class="tk-svg-panel"/>
+                            <text x="48" y="60" text-anchor="middle" class="tk-svg-text">Docs</text>
+                            <text x="48" y="73" text-anchor="middle" class="tk-svg-text-sm">PDF / SQL</text>
+
+                            <rect x="18" y="106" width="60" height="42" rx="8" class="tk-svg-sub"/>
+                            <text x="48" y="124" text-anchor="middle" class="tk-svg-text">Query</text>
+                            <text x="48" y="137" text-anchor="middle" class="tk-svg-text-sm">User ask</text>
+
+                            <line x1="78" y1="63" x2="104" y2="63" class="tk-svg-line-accent"/>
+                            <line x1="78" y1="127" x2="104" y2="127" class="tk-svg-line-accent2"/>
+
+                            <rect x="104" y="42" width="76" height="42" rx="8" class="tk-svg-accent-soft"/>
+                            <text x="142" y="60" text-anchor="middle" class="tk-svg-text">Chunk +</text>
+                            <text x="142" y="73" text-anchor="middle" class="tk-svg-text-sm">Vector DB</text>
+
+                            <rect x="104" y="106" width="76" height="42" rx="8" class="tk-svg-accent2-soft"/>
+                            <text x="142" y="124" text-anchor="middle" class="tk-svg-text">Hybrid</text>
+                            <text x="142" y="137" text-anchor="middle" class="tk-svg-text-sm">Reranker</text>
+
+                            <line x1="142" y1="84" x2="142" y2="106" class="tk-svg-line"/>
+                            <line x1="180" y1="127" x2="210" y2="96" class="tk-svg-line-accent"/>
+                            <line x1="180" y1="63" x2="210" y2="96" class="tk-svg-line-dashed"/>
+
+                            <rect x="210" y="66" width="90" height="60" rx="10" class="tk-svg-panel"/>
+                            <text x="255" y="88" text-anchor="middle" class="tk-svg-text-accent">LLM + Cite</text>
+                            <rect x="224" y="98" width="62" height="6" rx="3" class="tk-svg-sub"/>
+                            <rect x="224" y="109" width="44" height="6" rx="3" class="tk-svg-accent2-soft"/>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Start RAGGING</h3>
+                        <p class="toolkit-card__desc">Design a RAG architecture from functional and non-functional requirements and expected data.</p>
+                    </div>
+                </article>
+
+                <!-- 3. Fine-tune or Not? -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Fine-tune or Not decision tree">
+                            <rect x="74" y="24" width="120" height="32" rx="8" class="tk-svg-panel"/>
+                            <text x="134" y="43" text-anchor="middle" class="tk-svg-text">Data changes often?</text>
+
+                            <line x1="108" y1="56" x2="72" y2="86" class="tk-svg-line-accent"/>
+                            <line x1="160" y1="56" x2="206" y2="86" class="tk-svg-line"/>
+                            <text x="78" y="72" class="tk-svg-text-accent">Yes</text>
+                            <text x="188" y="72" class="tk-svg-text-sm">No</text>
+
+                            <rect x="24" y="88" width="96" height="34" rx="17" class="tk-svg-accent-soft"/>
+                            <text x="72" y="108" text-anchor="middle" class="tk-svg-text-accent">Start with RAG</text>
+
+                            <rect x="150" y="84" width="116" height="32" rx="8" class="tk-svg-panel"/>
+                            <text x="208" y="103" text-anchor="middle" class="tk-svg-text">Strict style / latency?</text>
+
+                            <line x1="184" y1="116" x2="156" y2="138" class="tk-svg-line"/>
+                            <line x1="232" y1="116" x2="256" y2="138" class="tk-svg-line-accent2"/>
+
+                            <rect x="108" y="138" width="84" height="26" rx="13" class="tk-svg-sub"/>
+                            <text x="150" y="154" text-anchor="middle" class="tk-svg-text-sm">Prompt + Few-shot</text>
+
+                            <rect x="206" y="138" width="96" height="26" rx="13" class="tk-svg-accent2-soft"/>
+                            <text x="254" y="154" text-anchor="middle" class="tk-svg-text-accent2">Fine-tune</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Fine-tune or Not?</h3>
+                        <p class="toolkit-card__desc">Work out whether a use case fits RAG or fine-tuning based on data and requirements.</p>
+                    </div>
+                </article>
+
+                <!-- 4. Behaviour Evals Builder -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Behaviour Evals Builder">
+                            <rect x="20" y="24" width="176" height="26" rx="13" class="tk-svg-panel"/>
+                            <rect x="24" y="28" width="54" height="18" rx="9" class="tk-svg-accent-soft"/>
+                            <text x="51" y="40" text-anchor="middle" class="tk-svg-text-accent">Refusals</text>
+                            <text x="108" y="40" text-anchor="middle" class="tk-svg-text-sm">Grounded</text>
+                            <text x="164" y="40" text-anchor="middle" class="tk-svg-text-sm">Consistent</text>
+
+                            <rect x="20" y="60" width="280" height="98" rx="10" class="tk-svg-panel"/>
+                            <text x="32" y="78" class="tk-svg-text">Generated Rubric &amp; Cases</text>
+                            <text x="226" y="78" class="tk-svg-text-accent2">Pass &gt;= 90%</text>
+
+                            <rect x="32" y="88" width="256" height="18" rx="5" class="tk-svg-sub"/>
+                            <circle cx="44" cy="97" r="4" class="tk-svg-accent2-fill"/>
+                            <rect x="56" y="94" width="132" height="6" rx="3" class="tk-svg-accent-soft"/>
+                            <text x="266" y="100" text-anchor="end" class="tk-svg-text-accent2">PASS</text>
+
+                            <rect x="32" y="112" width="256" height="18" rx="5" class="tk-svg-sub"/>
+                            <circle cx="44" cy="121" r="4" class="tk-svg-accent2-fill"/>
+                            <rect x="56" y="118" width="154" height="6" rx="3" class="tk-svg-accent-soft"/>
+                            <text x="266" y="124" text-anchor="end" class="tk-svg-text-accent2">PASS</text>
+
+                            <rect x="32" y="136" width="256" height="14" rx="5" class="tk-svg-sub"/>
+                            <circle cx="44" cy="143" r="3.5" class="tk-svg-amber-fill"/>
+                            <rect x="56" y="140" width="110" height="5" rx="2.5" class="tk-svg-amber-soft"/>
+                            <text x="266" y="146" text-anchor="end" class="tk-svg-text-sm">EDGE</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Behaviour Evals Builder</h3>
+                        <p class="toolkit-card__desc">Pick an AI behaviour to measure (refusals, groundedness, consistency) and generate test cases, a rubric, and pass thresholds.</p>
+                    </div>
+                </article>
+
+                <!-- 5. Discovery Questionnaire -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Discovery Questionnaire">
+                            <rect x="24" y="22" width="272" height="138" rx="10" class="tk-svg-panel"/>
+                            <text x="38" y="42" class="tk-svg-text">Kickoff Discovery Checklist</text>
+                            <rect x="38" y="50" width="150" height="6" rx="3" class="tk-svg-sub"/>
+                            <rect x="38" y="50" width="108" height="6" rx="3" class="tk-svg-accent-fill"/>
+
+                            <rect x="38" y="68" width="14" height="14" rx="4" class="tk-svg-accent2-soft"/>
+                            <path d="M41.5 75 L44 77.5 L49 72" class="tk-svg-line-accent2"/>
+                            <text x="60" y="78" class="tk-svg-text">Stakeholders &amp; sponsor</text>
+
+                            <rect x="38" y="90" width="14" height="14" rx="4" class="tk-svg-accent2-soft"/>
+                            <path d="M41.5 97 L44 99.5 L49 94" class="tk-svg-line-accent2"/>
+                            <text x="60" y="100" class="tk-svg-text">Data sources &amp; owners</text>
+
+                            <rect x="38" y="112" width="14" height="14" rx="4" class="tk-svg-accent-soft"/>
+                            <path d="M41.5 119 L44 121.5 L49 116" class="tk-svg-line-accent"/>
+                            <text x="60" y="122" class="tk-svg-text">Success metrics &amp; baseline</text>
+
+                            <rect x="38" y="134" width="14" height="14" rx="4" class="tk-svg-sub"/>
+                            <text x="60" y="144" class="tk-svg-text-sm">Compliance, budget &amp; timeline limits</text>
+
+                            <rect x="218" y="72" width="64" height="72" rx="8" class="tk-svg-sub"/>
+                            <text x="250" y="94" text-anchor="middle" class="tk-svg-text-accent" style="font-size:14px;">75%</text>
+                            <text x="250" y="110" text-anchor="middle" class="tk-svg-text-sm">Ready for</text>
+                            <text x="250" y="122" text-anchor="middle" class="tk-svg-text-sm">scoping</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Discovery Questionnaire</h3>
+                        <p class="toolkit-card__desc">Checklist of stakeholders, data sources, success metrics, and constraints for a first customer meeting.</p>
+                    </div>
+                </article>
+
+                <!-- 6. Use-Case Prioritiser -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Use-Case Prioritiser matrix">
+                            <rect x="42" y="34" width="248" height="122" rx="10" class="tk-svg-panel"/>
+                            <rect x="166" y="38" width="120" height="56" rx="6" class="tk-svg-accent2-soft"/>
+                            <line x1="166" y1="34" x2="166" y2="156" class="tk-svg-line-dashed"/>
+                            <line x1="42" y1="95" x2="290" y2="95" class="tk-svg-line-dashed"/>
+
+                            <text x="174" y="52" class="tk-svg-text-accent2">Pilot first</text>
+                            <text x="52" y="52" class="tk-svg-text-sm">Strategic bets</text>
+                            <text x="52" y="148" class="tk-svg-text-sm">Defer</text>
+                            <text x="220" y="148" class="tk-svg-text-sm">Quick wins</text>
+
+                            <circle cx="96" cy="70" r="5" class="tk-svg-accent3-fill"/>
+                            <circle cx="114" cy="122" r="4.5" class="tk-svg-sub"/>
+                            <circle cx="212" cy="118" r="5" class="tk-svg-accent-fill"/>
+                            <circle cx="236" cy="64" r="10" class="tk-svg-accent2-soft"/>
+                            <circle cx="236" cy="64" r="5" class="tk-svg-accent2-fill"/>
+                            <circle cx="258" cy="76" r="4.5" class="tk-svg-accent-fill"/>
+
+                            <text x="28" y="96" text-anchor="middle" transform="rotate(-90 28 96)" class="tk-svg-text-sm">VALUE</text>
+                            <text x="166" y="170" text-anchor="middle" class="tk-svg-text-sm">FEASIBILITY</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Use-Case Prioritiser</h3>
+                        <p class="toolkit-card__desc">Score candidate AI use cases on value and feasibility to pick the first pilot.</p>
+                    </div>
+                </article>
+
+                <!-- 7. Data Readiness Checklist -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Data Readiness Checklist">
+                            <rect x="20" y="24" width="280" height="136" rx="10" class="tk-svg-panel"/>
+                            <text x="34" y="42" class="tk-svg-text">Data Audit Pillars</text>
+
+                            <text x="34" y="64" class="tk-svg-text-sm">Location</text>
+                            <rect x="96" y="56" width="160" height="10" rx="5" class="tk-svg-sub"/>
+                            <rect x="96" y="56" width="138" height="10" rx="5" class="tk-svg-accent-fill"/>
+                            <text x="266" y="64" class="tk-svg-text-accent">OK</text>
+
+                            <text x="34" y="85" class="tk-svg-text-sm">Quality</text>
+                            <rect x="96" y="77" width="160" height="10" rx="5" class="tk-svg-sub"/>
+                            <rect x="96" y="77" width="112" height="10" rx="5" class="tk-svg-accent2-fill"/>
+                            <text x="266" y="85" class="tk-svg-text-accent2">OK</text>
+
+                            <text x="34" y="106" class="tk-svg-text-sm">PII Scan</text>
+                            <rect x="96" y="98" width="160" height="10" rx="5" class="tk-svg-sub"/>
+                            <rect x="96" y="98" width="80" height="10" rx="5" class="tk-svg-amber-fill"/>
+                            <text x="266" y="106" class="tk-svg-text-sm">Flag</text>
+
+                            <text x="34" y="127" class="tk-svg-text-sm">Access</text>
+                            <rect x="96" y="119" width="160" height="10" rx="5" class="tk-svg-sub"/>
+                            <rect x="96" y="119" width="144" height="10" rx="5" class="tk-svg-accent-fill"/>
+                            <text x="266" y="127" class="tk-svg-text-accent">OK</text>
+
+                            <text x="34" y="148" class="tk-svg-text-sm">Freshness</text>
+                            <rect x="96" y="140" width="160" height="10" rx="5" class="tk-svg-sub"/>
+                            <rect x="96" y="140" width="124" height="10" rx="5" class="tk-svg-accent3-fill"/>
+                            <text x="266" y="148" class="tk-svg-text-sm">Daily</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Data Readiness Checklist</h3>
+                        <p class="toolkit-card__desc">Check data location, quality, PII, access, and freshness before building.</p>
+                    </div>
+                </article>
+
+                <!-- 8. Eval Plan Builder -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Eval Plan Builder">
+                            <rect x="18" y="24" width="144" height="136" rx="10" class="tk-svg-panel"/>
+                            <text x="30" y="42" class="tk-svg-text">Golden Test Set</text>
+                            <rect x="30" y="52" width="120" height="18" rx="4" class="tk-svg-sub"/>
+                            <text x="38" y="64" class="tk-svg-text-sm">Q1: Policy lookup</text>
+                            <rect x="30" y="76" width="120" height="18" rx="4" class="tk-svg-sub"/>
+                            <text x="38" y="88" class="tk-svg-text-sm">Q2: Multi-hop calc</text>
+                            <rect x="30" y="100" width="120" height="18" rx="4" class="tk-svg-sub"/>
+                            <text x="38" y="112" class="tk-svg-text-sm">Q3: Unanswerable</text>
+                            <rect x="30" y="124" width="120" height="22" rx="5" class="tk-svg-accent-soft"/>
+                            <text x="90" y="138" text-anchor="middle" class="tk-svg-text-accent">150 curated cases</text>
+
+                            <rect x="174" y="42" width="128" height="118" rx="10" class="tk-svg-panel"/>
+                            <text x="186" y="60" class="tk-svg-text">Ship Gates</text>
+                            <circle cx="208" cy="100" r="20" class="tk-svg-sub"/>
+                            <circle cx="208" cy="100" r="20" fill="none" stroke="var(--tk-accent)" stroke-width="4" stroke-dasharray="110 126" transform="rotate(-90 208 100)"/>
+                            <text x="208" y="103" text-anchor="middle" class="tk-svg-text-accent">92%</text>
+                            <text x="208" y="134" text-anchor="middle" class="tk-svg-text-sm">Faithful</text>
+
+                            <circle cx="268" cy="100" r="20" class="tk-svg-sub"/>
+                            <circle cx="268" cy="100" r="20" fill="none" stroke="var(--tk-accent-2)" stroke-width="4" stroke-dasharray="102 126" transform="rotate(-90 268 100)"/>
+                            <text x="268" y="103" text-anchor="middle" class="tk-svg-text-accent2">88%</text>
+                            <text x="268" y="134" text-anchor="middle" class="tk-svg-text-sm">Relevant</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Eval Plan Builder</h3>
+                        <p class="toolkit-card__desc">Define a test set and metrics like faithfulness and answer relevance before shipping.</p>
+                    </div>
+                </article>
+
+                <!-- 9. Security & Guardrails Checklist -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Security and Guardrails Checklist">
+                            <path d="M160 32 L198 46 V86 C198 114 182 134 160 146 C138 134 122 114 122 86 V46 Z" class="tk-svg-accent-soft"/>
+                            <path d="M148 88 L157 97 L174 78" class="tk-svg-line-accent2" style="stroke-width:2.6;"/>
+
+                            <rect x="18" y="42" width="88" height="34" rx="8" class="tk-svg-panel"/>
+                            <text x="62" y="57" text-anchor="middle" class="tk-svg-text">Access RBAC</text>
+                            <text x="62" y="69" text-anchor="middle" class="tk-svg-text-accent2">Verified</text>
+                            <line x1="106" y1="59" x2="122" y2="66" class="tk-svg-line-accent"/>
+
+                            <rect x="18" y="104" width="88" height="34" rx="8" class="tk-svg-panel"/>
+                            <text x="62" y="119" text-anchor="middle" class="tk-svg-text">Prompt Guard</text>
+                            <text x="62" y="131" text-anchor="middle" class="tk-svg-text-accent2">Active</text>
+                            <line x1="106" y1="121" x2="126" y2="112" class="tk-svg-line-accent"/>
+
+                            <rect x="214" y="48" width="88" height="34" rx="8" class="tk-svg-panel"/>
+                            <text x="258" y="63" text-anchor="middle" class="tk-svg-text">PII Redaction</text>
+                            <text x="258" y="75" text-anchor="middle" class="tk-svg-text-accent">Enabled</text>
+                            <line x1="214" y1="65" x2="198" y2="68" class="tk-svg-line-accent"/>
+
+                            <rect x="214" y="104" width="88" height="34" rx="8" class="tk-svg-panel"/>
+                            <text x="258" y="119" text-anchor="middle" class="tk-svg-text">Audit Logs</text>
+                            <text x="258" y="131" text-anchor="middle" class="tk-svg-text-accent">Retained</text>
+                            <line x1="214" y1="121" x2="194" y2="112" class="tk-svg-line-accent"/>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Security &amp; Guardrails Checklist</h3>
+                        <p class="toolkit-card__desc">Review access control, prompt injection, audit logging, and PII handling.</p>
+                    </div>
+                </article>
+
+                <!-- 10. Chunking Picker -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Chunking Picker">
+                            <rect x="20" y="24" width="112" height="134" rx="9" class="tk-svg-panel"/>
+                            <text x="32" y="42" class="tk-svg-text">Source Doc</text>
+                            <rect x="30" y="50" width="92" height="28" rx="5" class="tk-svg-accent-soft"/>
+                            <rect x="30" y="72" width="92" height="10" rx="3" class="tk-svg-amber-soft"/>
+                            <rect x="30" y="82" width="92" height="30" rx="5" class="tk-svg-accent2-soft"/>
+                            <rect x="30" y="118" width="92" height="28" rx="5" class="tk-svg-accent3-soft"/>
+
+                            <path d="M136 90 L162 90" class="tk-svg-line-accent"/>
+                            <path d="M156 85 L163 90 L156 95" class="tk-svg-line-accent"/>
+
+                            <rect x="170" y="42" width="130" height="32" rx="7" class="tk-svg-accent-soft"/>
+                            <text x="182" y="56" class="tk-svg-text">Chunk 01</text>
+                            <text x="182" y="67" class="tk-svg-text-sm">512 tok · 64 overlap</text>
+
+                            <rect x="170" y="82" width="130" height="32" rx="7" class="tk-svg-accent2-soft"/>
+                            <text x="182" y="96" class="tk-svg-text">Chunk 02</text>
+                            <text x="182" y="107" class="tk-svg-text-sm">Semantic heading split</text>
+
+                            <rect x="170" y="122" width="130" height="32" rx="7" class="tk-svg-accent3-soft"/>
+                            <text x="182" y="136" class="tk-svg-text">Chunk 03</text>
+                            <text x="182" y="147" class="tk-svg-text-sm">Table-aware block</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Chunking Picker</h3>
+                        <p class="toolkit-card__desc">Pick a document chunking strategy based on file types and retrieval needs.</p>
+                    </div>
+                </article>
+
+                <!-- 11. Business Case Template -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Business Case Template ROI curve">
+                            <rect x="20" y="24" width="280" height="134" rx="10" class="tk-svg-panel"/>
+                            <text x="34" y="42" class="tk-svg-text">Pilot to Production ROI</text>
+                            <line x1="42" y1="136" x2="282" y2="136" class="tk-svg-line"/>
+                            <line x1="42" y1="54" x2="42" y2="136" class="tk-svg-line"/>
+                            <line x1="146" y1="54" x2="146" y2="136" class="tk-svg-line-dashed"/>
+
+                            <path d="M44 128 C82 126, 118 116, 146 100 C182 80, 224 66, 276 58" class="tk-svg-line-accent2" style="stroke-width:2.4;"/>
+                            <path d="M44 114 L276 102" class="tk-svg-line-accent" style="stroke-dasharray:4 3;"/>
+
+                            <circle cx="146" cy="100" r="5" class="tk-svg-accent2-fill"/>
+                            <rect x="156" y="72" width="84" height="22" rx="6" class="tk-svg-accent2-soft"/>
+                            <text x="198" y="86" text-anchor="middle" class="tk-svg-text-accent2">Payback: Q3</text>
+
+                            <text x="74" y="150" class="tk-svg-text-sm">Pilot</text>
+                            <text x="198" y="150" class="tk-svg-text-sm">Production Scale</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag">Interactive Tool</span>
+                        </div>
+                        <h3 class="card-title">Business Case Template</h3>
+                        <p class="toolkit-card__desc">Work through ROI and the pilot-to-production decision.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 2: Articles & Blogs (4) -->
+        <section class="page-panel toolkit-section reveal" id="articles-blogs" data-category="articles">
+            <div class="toolkit-section__header">
+                <div>
+                    <div class="section-subtitle">Field notes &amp; writing</div>
+                    <h2 class="section-title">Articles &amp; Blogs</h2>
+                </div>
+                <span class="toolkit-section__count">4 items</span>
+            </div>
+
+            <div class="toolkit-grid">
+                <!-- 12. Sovereign AI -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Sovereign AI article">
+                            <rect x="20" y="24" width="166" height="134" rx="10" class="tk-svg-panel"/>
+                            <rect x="34" y="38" width="52" height="14" rx="7" class="tk-svg-accent2-soft"/>
+                            <text x="60" y="48" text-anchor="middle" class="tk-svg-text-accent2">Essay</text>
+                            <rect x="34" y="62" width="128" height="9" rx="4" class="tk-svg-accent-fill"/>
+                            <rect x="34" y="77" width="96" height="8" rx="4" class="tk-svg-sub"/>
+                            <rect x="34" y="98" width="136" height="6" rx="3" class="tk-svg-sub"/>
+                            <rect x="34" y="110" width="124" height="6" rx="3" class="tk-svg-sub"/>
+                            <rect x="34" y="122" width="130" height="6" rx="3" class="tk-svg-sub"/>
+                            <rect x="34" y="134" width="88" height="6" rx="3" class="tk-svg-sub"/>
+
+                            <rect x="198" y="44" width="102" height="114" rx="10" class="tk-svg-panel"/>
+                            <rect x="210" y="56" width="78" height="88" rx="8" class="tk-svg-line-dashed"/>
+                            <circle cx="249" cy="88" r="18" class="tk-svg-accent-soft"/>
+                            <rect x="242" y="86" width="14" height="11" rx="2.5" class="tk-svg-accent-fill"/>
+                            <path d="M245 86 V82 C245 79.5 253 79.5 253 82 V86" class="tk-svg-line-accent"/>
+                            <text x="249" y="122" text-anchor="middle" class="tk-svg-text">Region</text>
+                            <text x="249" y="134" text-anchor="middle" class="tk-svg-text-sm">Data &amp; keys</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--article">Article</span>
+                        </div>
+                        <h3 class="card-title">Sovereign AI</h3>
+                        <p class="toolkit-card__desc">How to think about Sovereign AI in practice.</p>
+                    </div>
+                </article>
+
+                <!-- 13. Measuring AI Behaviour -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Measuring AI Behaviour calibration chart">
+                            <rect x="26" y="24" width="268" height="134" rx="10" class="tk-svg-panel"/>
+                            <text x="40" y="42" class="tk-svg-text">Human vs LLM Judge</text>
+                            <line x1="56" y1="138" x2="268" y2="138" class="tk-svg-line"/>
+                            <line x1="56" y1="54" x2="56" y2="138" class="tk-svg-line"/>
+                            <line x1="56" y1="138" x2="256" y2="58" class="tk-svg-line-dashed"/>
+
+                            <circle cx="88" cy="124" r="4.5" class="tk-svg-accent-fill"/>
+                            <circle cx="118" cy="112" r="4.5" class="tk-svg-accent-fill"/>
+                            <circle cx="152" cy="98" r="4.5" class="tk-svg-accent2-fill"/>
+                            <circle cx="186" cy="86" r="4.5" class="tk-svg-accent2-fill"/>
+                            <circle cx="222" cy="72" r="4.5" class="tk-svg-accent2-fill"/>
+
+                            <circle cx="212" cy="118" r="8" class="tk-svg-amber-soft"/>
+                            <circle cx="212" cy="118" r="4" class="tk-svg-amber-fill"/>
+                            <text x="224" y="121" class="tk-svg-text-sm">Drift</text>
+                            <text x="162" y="152" text-anchor="middle" class="tk-svg-text-sm">Human score</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--article">Article</span>
+                        </div>
+                        <h3 class="card-title">Measuring AI Behaviour</h3>
+                        <p class="toolkit-card__desc">How to evaluate model behaviour, calibrate LLM-as-judge, and spot misleading scores.</p>
+                    </div>
+                </article>
+
+                <!-- 14. Engagement Lessons -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Engagement Lessons timeline">
+                            <rect x="20" y="24" width="280" height="134" rx="10" class="tk-svg-panel"/>
+                            <text x="34" y="42" class="tk-svg-text">Why Pilots Stall</text>
+
+                            <line x1="46" y1="84" x2="274" y2="84" class="tk-svg-line"/>
+                            <circle cx="62" cy="84" r="8" class="tk-svg-accent-soft"/>
+                            <circle cx="62" cy="84" r="3.5" class="tk-svg-accent-fill"/>
+                            <text x="62" y="68" text-anchor="middle" class="tk-svg-text-sm">Demo</text>
+
+                            <circle cx="160" cy="84" r="9" class="tk-svg-amber-soft"/>
+                            <circle cx="160" cy="84" r="4" class="tk-svg-amber-fill"/>
+                            <text x="160" y="68" text-anchor="middle" class="tk-svg-text">Gap</text>
+
+                            <circle cx="258" cy="84" r="8" class="tk-svg-accent2-soft"/>
+                            <circle cx="258" cy="84" r="3.5" class="tk-svg-accent2-fill"/>
+                            <text x="258" y="68" text-anchor="middle" class="tk-svg-text-sm">Prod</text>
+
+                            <rect x="34" y="106" width="118" height="38" rx="7" class="tk-svg-sub"/>
+                            <text x="44" y="121" class="tk-svg-text">No eval baseline</text>
+                            <text x="44" y="134" class="tk-svg-text-sm">Unclear sign-off bar</text>
+
+                            <rect x="166" y="106" width="120" height="38" rx="7" class="tk-svg-sub"/>
+                            <text x="176" y="121" class="tk-svg-text">Missing owner</text>
+                            <text x="176" y="134" class="tk-svg-text-sm">No ops handover plan</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--article">Article</span>
+                        </div>
+                        <h3 class="card-title">Engagement Lessons</h3>
+                        <p class="toolkit-card__desc">Anonymised lessons from real AI engagements and why pilots fail.</p>
+                    </div>
+                </article>
+
+                <!-- 15. Executive Explainers -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Executive Explainers brief">
+                            <rect x="20" y="24" width="280" height="134" rx="10" class="tk-svg-panel"/>
+                            <text x="34" y="42" class="tk-svg-text">Executive Brief: Trade-offs</text>
+
+                            <rect x="34" y="54" width="120" height="58" rx="8" class="tk-svg-accent-soft"/>
+                            <text x="46" y="71" class="tk-svg-text-accent">RAG</text>
+                            <rect x="46" y="80" width="90" height="5" rx="2.5" class="tk-svg-sub"/>
+                            <rect x="46" y="91" width="72" height="5" rx="2.5" class="tk-svg-sub"/>
+
+                            <rect x="166" y="54" width="120" height="58" rx="8" class="tk-svg-accent3-soft"/>
+                            <text x="178" y="71" class="tk-svg-text">Fine-tuning</text>
+                            <rect x="178" y="80" width="90" height="5" rx="2.5" class="tk-svg-sub"/>
+                            <rect x="178" y="91" width="66" height="5" rx="2.5" class="tk-svg-sub"/>
+
+                            <rect x="34" y="122" width="252" height="24" rx="6" class="tk-svg-sub"/>
+                            <text x="46" y="137" class="tk-svg-text-sm">Key cost drivers · timeline · governance summary</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--article">Article</span>
+                        </div>
+                        <h3 class="card-title">Executive Explainers</h3>
+                        <p class="toolkit-card__desc">Plain-language guides on RAG vs fine-tuning, cost drivers, and delivery trade-offs.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 3: Reference & Templates (4) -->
+        <section class="page-panel toolkit-section reveal" id="reference-templates" data-category="reference">
+            <div class="toolkit-section__header">
+                <div>
+                    <div class="section-subtitle">Reusable guides &amp; kits</div>
+                    <h2 class="section-title">Reference &amp; Templates</h2>
+                </div>
+                <span class="toolkit-section__count">4 items</span>
+            </div>
+
+            <div class="toolkit-grid">
+                <!-- 16. Model Selection Guide -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Model Selection Guide comparison matrix">
+                            <rect x="20" y="34" width="280" height="128" rx="10" class="tk-svg-panel"/>
+                            <text x="34" y="52" class="tk-svg-text">Model</text>
+                            <text x="132" y="52" class="tk-svg-text-sm">Cost</text>
+                            <text x="184" y="52" class="tk-svg-text-sm">Residency</text>
+                            <text x="250" y="52" class="tk-svg-text-sm">Licence</text>
+                            <line x1="30" y1="60" x2="290" y2="60" class="tk-svg-line"/>
+
+                            <rect x="30" y="68" width="260" height="24" rx="5" class="tk-svg-sub"/>
+                            <text x="38" y="83" class="tk-svg-text">Hosted API</text>
+                            <circle cx="142" cy="80" r="4" class="tk-svg-amber-fill"/>
+                            <circle cx="204" cy="80" r="4" class="tk-svg-accent-fill"/>
+                            <circle cx="264" cy="80" r="4" class="tk-svg-accent-fill"/>
+
+                            <rect x="30" y="98" width="260" height="24" rx="5" class="tk-svg-sub"/>
+                            <text x="38" y="113" class="tk-svg-text">Open-weight</text>
+                            <circle cx="142" cy="110" r="4" class="tk-svg-accent2-fill"/>
+                            <circle cx="204" cy="110" r="4" class="tk-svg-accent2-fill"/>
+                            <circle cx="264" cy="110" r="4" class="tk-svg-accent2-fill"/>
+
+                            <rect x="30" y="128" width="260" height="24" rx="5" class="tk-svg-sub"/>
+                            <text x="38" y="143" class="tk-svg-text">Small / Local</text>
+                            <circle cx="142" cy="140" r="4" class="tk-svg-accent2-fill"/>
+                            <circle cx="204" cy="140" r="4" class="tk-svg-accent2-fill"/>
+                            <circle cx="264" cy="140" r="4" class="tk-svg-accent3-fill"/>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--reference">Reference &amp; Template</span>
+                        </div>
+                        <h3 class="card-title">Model Selection Guide</h3>
+                        <p class="toolkit-card__desc">Compare hosted and open-weight models on cost, data residency, and licensing.</p>
+                    </div>
+                </article>
+
+                <!-- 17. Workshop Templates -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Workshop Templates canvas">
+                            <rect x="20" y="24" width="280" height="134" rx="10" class="tk-svg-panel"/>
+                            <text x="34" y="42" class="tk-svg-text">Customer Workshop Board</text>
+
+                            <rect x="34" y="54" width="76" height="60" rx="7" class="tk-svg-accent-soft"/>
+                            <text x="44" y="70" class="tk-svg-text-accent">1. Goals</text>
+                            <rect x="44" y="79" width="54" height="5" rx="2.5" class="tk-svg-sub"/>
+                            <rect x="44" y="90" width="44" height="5" rx="2.5" class="tk-svg-sub"/>
+
+                            <rect x="122" y="54" width="76" height="60" rx="7" class="tk-svg-amber-soft"/>
+                            <text x="132" y="70" class="tk-svg-text">2. Risks</text>
+                            <rect x="132" y="79" width="54" height="5" rx="2.5" class="tk-svg-sub"/>
+                            <rect x="132" y="90" width="46" height="5" rx="2.5" class="tk-svg-sub"/>
+
+                            <rect x="210" y="54" width="76" height="60" rx="7" class="tk-svg-accent2-soft"/>
+                            <text x="220" y="70" class="tk-svg-text-accent2">3. Pilot</text>
+                            <rect x="220" y="79" width="54" height="5" rx="2.5" class="tk-svg-sub"/>
+                            <rect x="220" y="90" width="40" height="5" rx="2.5" class="tk-svg-sub"/>
+
+                            <rect x="34" y="124" width="252" height="20" rx="6" class="tk-svg-sub"/>
+                            <rect x="34" y="124" width="142" height="20" rx="6" class="tk-svg-accent3-soft"/>
+                            <text x="46" y="137" class="tk-svg-text-sm">Facilitation prompts &amp; timing cues</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--reference">Reference &amp; Template</span>
+                        </div>
+                        <h3 class="card-title">Workshop Templates</h3>
+                        <p class="toolkit-card__desc">Facilitation notes and templates for running customer AI workshops.</p>
+                    </div>
+                </article>
+
+                <!-- 18. Curated Reading List -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of Curated Reading List">
+                            <rect x="20" y="24" width="280" height="134" rx="10" class="tk-svg-panel"/>
+                            <text x="34" y="42" class="tk-svg-text">Saved Bookmarks</text>
+
+                            <rect x="34" y="52" width="252" height="26" rx="6" class="tk-svg-sub"/>
+                            <path d="M46 58 H56 V72 L51 68.5 L46 72 Z" class="tk-svg-accent-fill"/>
+                            <text x="66" y="68" class="tk-svg-text">Vendor Architecture Docs</text>
+                            <text x="274" y="68" text-anchor="end" class="tk-svg-text-accent">Docs</text>
+
+                            <rect x="34" y="86" width="252" height="26" rx="6" class="tk-svg-sub"/>
+                            <path d="M46 92 H56 V106 L51 102.5 L46 106 Z" class="tk-svg-accent2-fill"/>
+                            <text x="66" y="102" class="tk-svg-text">Token &amp; GPU Pricing Pages</text>
+                            <text x="274" y="102" text-anchor="end" class="tk-svg-text-accent2">Pricing</text>
+
+                            <rect x="34" y="120" width="252" height="26" rx="6" class="tk-svg-sub"/>
+                            <path d="M46 126 H56 V140 L51 136.5 L46 140 Z" class="tk-svg-accent3-fill"/>
+                            <text x="66" y="136" class="tk-svg-text">RAG &amp; Evaluation Papers</text>
+                            <text x="274" y="136" text-anchor="end" class="tk-svg-text-sm">Papers</text>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--reference">Reference &amp; Template</span>
+                        </div>
+                        <h3 class="card-title">Curated Reading List</h3>
+                        <p class="toolkit-card__desc">Vendor docs, pricing pages, and key papers worth bookmarking.</p>
+                    </div>
+                </article>
+
+                <!-- 19. FDE Glossary -->
+                <article class="toolkit-card" aria-disabled="true">
+                    <div class="toolkit-thumb">
+                        <span class="toolkit-status-badge"><span class="toolkit-status-dot" aria-hidden="true"></span>Coming soon</span>
+                        <svg viewBox="0 0 320 180" role="img" aria-label="Wireframe preview of FDE Glossary">
+                            <rect x="20" y="24" width="280" height="134" rx="10" class="tk-svg-panel"/>
+                            <rect x="34" y="38" width="166" height="22" rx="11" class="tk-svg-sub"/>
+                            <circle cx="48" cy="49" r="4.5" fill="none" stroke="var(--tk-accent)" stroke-width="1.5"/>
+                            <line x1="51.5" y1="52.5" x2="55" y2="56" class="tk-svg-line-accent"/>
+                            <text x="62" y="52" class="tk-svg-text-sm">Search terms: RAG, Eval, FDE...</text>
+
+                            <rect x="34" y="68" width="252" height="36" rx="7" class="tk-svg-accent3-soft"/>
+                            <text x="46" y="83" class="tk-svg-text">Groundedness</text>
+                            <rect x="46" y="90" width="186" height="5" rx="2.5" class="tk-svg-sub"/>
+
+                            <rect x="34" y="112" width="120" height="34" rx="7" class="tk-svg-sub"/>
+                            <text x="46" y="127" class="tk-svg-text">Reranking</text>
+                            <rect x="46" y="133" width="82" height="5" rx="2.5" class="tk-svg-accent-soft"/>
+
+                            <rect x="166" y="112" width="120" height="34" rx="7" class="tk-svg-sub"/>
+                            <text x="178" y="127" class="tk-svg-text">Guardrails</text>
+                            <rect x="178" y="133" width="86" height="5" rx="2.5" class="tk-svg-accent2-soft"/>
+                        </svg>
+                    </div>
+                    <div class="toolkit-card__body">
+                        <div class="toolkit-card__meta">
+                            <span class="toolkit-type-tag toolkit-type-tag--reference">Reference &amp; Template</span>
+                        </div>
+                        <h3 class="card-title">FDE Glossary</h3>
+                        <p class="toolkit-card__desc">Short definitions for common GenAI and forward deployed engineering terms.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-panel toolkit-footer reveal">
+            <div class="toolkit-footer__copy">
+                <div class="section-subtitle">Feedback</div>
+                <h2>Want to suggest a tool or talk through an AI project?</h2>
+                <p>If there is a template or topic you would find useful, feel free to get in touch.</p>
+            </div>
+            <div class="inline-links">
+                <a class="link-button" href="agent.html">Ask My AI</a>
+                <a class="link-button secondary" href="https://www.linkedin.com/in/darsh-kodwani/">LinkedIn</a>
+                <a class="link-button secondary" href="https://github.com/DarshKodwani">GitHub</a>
+                <a class="link-button secondary" href="mailto:darshkodwani13@gmail.com">Email</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const filterButtons = document.querySelectorAll('.toolkit-filter-btn');
+        const sections = document.querySelectorAll('.toolkit-section');
+        const statusEl = document.getElementById('toolkitFilterStatus');
+        const labels = {
+            all: 'Showing all 19 planned items',
+            tools: 'Showing 11 Interactive Tools',
+            articles: 'Showing 4 Articles & Blogs',
+            reference: 'Showing 4 Reference & Templates'
+        };
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter || 'all';
+                filterButtons.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+
+                sections.forEach((section) => {
+                    const show = filter === 'all' || section.dataset.category === filter;
+                    section.hidden = !show;
+                    if (show) {
+                        section.classList.add('is-visible');
+                    }
+                });
+
+                if (statusEl) {
+                    statusEl.textContent = labels[filter] || labels.all;
+                }
+            });
+        });
+    });
+    </script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "804edc07d96340b2be006ae9de5904c4"}'></script>
+</body>
+
+</html>
