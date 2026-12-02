@@ -838,11 +838,669 @@
     color: #60a5fa !important;
 }
 
+/* ---------- Interface Header & "Ask me directly" Entry Points ---------- */
+
+.agent-topbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.35rem 0.4rem 0.65rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.agent-topbar__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.02em;
+}
+
+.agent-topbar__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}
+
+.ask-direct-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.44rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(126, 214, 255, 0.45);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.34), rgba(126, 214, 255, 0.16));
+    color: #f5f8ff;
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-family: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ask-direct-btn:hover {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.52), rgba(126, 214, 255, 0.26));
+    border-color: rgba(126, 214, 255, 0.75);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.ask-direct-btn:focus-visible {
+    outline: 2px solid #7ed6ff;
+    outline-offset: 2px;
+}
+
+.direct-followup {
+    margin-top: 0.85rem;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.direct-followup[hidden] {
+    display: none;
+}
+
+.direct-followup.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.direct-followup-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(126, 214, 255, 0.28);
+    background: rgba(126, 214, 255, 0.08);
+    color: rgba(215, 235, 255, 0.88);
+    font-size: 0.78rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.direct-followup-btn:hover {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: rgba(126, 214, 255, 0.55);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.direct-followup-btn:focus-visible {
+    outline: 2px solid #7ed6ff;
+    outline-offset: 2px;
+}
+
+/* ---------- "Ask me directly" Modal ---------- */
+
+.ask-direct-modal {
+    width: min(560px, 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ask-direct-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.ask-direct-form[hidden] {
+    display: none;
+}
+
+.ask-direct-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.ask-direct-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ask-direct-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.ask-direct-field label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.86);
+    margin: 0;
+}
+
+.ask-direct-req {
+    color: #7ed6ff;
+}
+
+.ask-direct-count {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-variant-numeric: tabular-nums;
+}
+
+.ask-direct-field input[type="text"],
+.ask-direct-field input[type="email"],
+.ask-direct-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.62rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f8fafc;
+    font-size: 0.88rem;
+    font-family: inherit;
+    line-height: 1.45;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.ask-direct-field textarea {
+    resize: vertical;
+    min-height: 108px;
+}
+
+.ask-direct-field input::placeholder,
+.ask-direct-field textarea::placeholder {
+    color: rgba(255, 255, 255, 0.34);
+}
+
+.ask-direct-field input:focus,
+.ask-direct-field textarea:focus {
+    outline: none;
+    border-color: rgba(96, 165, 250, 0.7);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.ask-direct-field input:disabled,
+.ask-direct-field textarea:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ask-direct-hint {
+    font-size: 0.73rem;
+    color: rgba(255, 255, 255, 0.52);
+    line-height: 1.3;
+}
+
+.ask-direct-context[hidden] {
+    display: none;
+}
+
+.ask-direct-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.78);
+    cursor: pointer;
+    user-select: none;
+}
+
+.ask-direct-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.ask-direct-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ask-direct-error {
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.ask-direct-error[hidden] {
+    display: none;
+}
+
+body.slick-theme .ask-direct-error-msg,
+.ask-direct-error-msg {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    color: #fecaca;
+}
+
+.ask-direct-fallback {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #93c5fd;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    align-self: flex-start;
+}
+
+.ask-direct-fallback:hover {
+    color: #dbeafe;
+}
+
+.ask-direct-fallback[hidden] {
+    display: none;
+}
+
+.ask-direct-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ask-direct-cancel {
+    padding: 0.56rem 1.05rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ask-direct-cancel:hover {
+    background: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+}
+
+.ask-direct-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.56rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid rgba(59, 130, 246, 0.65);
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.ask-direct-submit:hover:not(:disabled) {
+    background: #1d4ed8;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+}
+
+.ask-direct-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.ask-direct-spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    animation: askDirectSpin 0.7s linear infinite;
+}
+
+.ask-direct-submit.is-loading .ask-direct-spinner {
+    display: inline-block;
+}
+
+@keyframes askDirectSpin {
+    to { transform: rotate(360deg); }
+}
+
+.ask-direct-success {
+    text-align: center;
+    padding: 1.25rem 0.5rem 0.5rem;
+}
+
+.ask-direct-success[hidden] {
+    display: none;
+}
+
+.ask-direct-success-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 0.9rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #4ade80;
+}
+
+body.slick-theme .ask-direct-success-title,
+.ask-direct-success-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+body.slick-theme .ask-direct-success-text,
+.ask-direct-success-text {
+    margin: 0 auto 1.35rem;
+    max-width: 380px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.ask-direct-success-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+/* ---------- Light Theme Overrides for Agent Page & Direct Question Modal ---------- */
+
+[data-theme="light"] .agent-page {
+    border-color: rgba(100, 140, 200, 0.28);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(240, 246, 255, 0.8));
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .agent-topbar {
+    border-bottom-color: rgba(15, 23, 42, 0.09);
+}
+
+[data-theme="light"] .agent-topbar__badge {
+    color: #4b5d75;
+}
+
+[data-theme="light"] .ask-direct-btn {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+[data-theme="light"] .ask-direct-btn:hover {
+    background: #1d4ed8;
+    border-color: #1e40af;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+[data-theme="light"] .agent-avatar {
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 34px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .status-dot {
+    border-color: #ffffff;
+}
+
+[data-theme="light"] .avatar-name {
+    color: #384860;
+}
+
+[data-theme="light"] .stop-btn {
+    background: rgba(15, 23, 42, 0.05);
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #384860;
+}
+
+[data-theme="light"] .response-area {
+    background: rgba(15, 23, 42, 0.035);
+}
+
+[data-theme="light"] .response-text {
+    color: #1a2233;
+}
+
+[data-theme="light"] .typing-dots .dot {
+    background: rgba(26, 34, 51, 0.35);
+}
+
+[data-theme="light"] .direct-followup-btn {
+    background: rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.26);
+    color: #1d4ed8;
+}
+
+[data-theme="light"] .direct-followup-btn:hover {
+    background: rgba(37, 99, 235, 0.14);
+    border-color: rgba(37, 99, 235, 0.45);
+    color: #1e3a8a;
+}
+
+[data-theme="light"] .suggestion-chip {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(100, 140, 200, 0.3);
+    color: #26364d;
+}
+
+[data-theme="light"] .suggestion-chip:hover {
+    background: #ffffff;
+    border-color: #2563eb;
+    color: #1a2233;
+}
+
+[data-theme="light"] .input-bar {
+    background: rgba(15, 23, 42, 0.035);
+}
+
+[data-theme="light"] .mode-toggle {
+    background: rgba(15, 23, 42, 0.06);
+    border-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .mode-btn {
+    color: #4b5d75;
+}
+
+[data-theme="light"] .mode-btn:hover {
+    color: #1a2233;
+}
+
+[data-theme="light"] .mode-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+[data-theme="light"] .mode-info-btn {
+    color: #5c6f8a;
+}
+
+[data-theme="light"] .mode-info-btn:hover {
+    color: #1a2233;
+    background: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .voice-toggle-inline .voice-icon {
+    color: #5c6f8a;
+}
+
+[data-theme="light"] .toggle-slider {
+    background: rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="light"] .input-wrapper {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.15);
+}
+
+[data-theme="light"] .input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+[data-theme="light"] .input-wrapper textarea {
+    color: #1a2233;
+}
+
+[data-theme="light"] .input-wrapper textarea::placeholder {
+    color: #7b8ba3;
+}
+
+[data-theme="light"] .mic-btn {
+    color: #5c6f8a;
+}
+
+[data-theme="light"] .mic-btn:hover {
+    color: #1a2233;
+    background: rgba(15, 23, 42, 0.07) !important;
+}
+
+[data-theme="light"] body.slick-theme .input-disclaimer,
+[data-theme="light"] .input-disclaimer {
+    color: #5c6f8a;
+}
+
+[data-theme="light"] .ask-direct-field label {
+    color: #1e293b;
+}
+
+[data-theme="light"] .ask-direct-req {
+    color: #2563eb;
+}
+
+[data-theme="light"] .ask-direct-count {
+    color: #64748b;
+}
+
+[data-theme="light"] .ask-direct-field input[type="text"],
+[data-theme="light"] .ask-direct-field input[type="email"],
+[data-theme="light"] .ask-direct-field textarea {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.16);
+    color: #1a2233;
+}
+
+[data-theme="light"] .ask-direct-field input::placeholder,
+[data-theme="light"] .ask-direct-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+[data-theme="light"] .ask-direct-field input:focus,
+[data-theme="light"] .ask-direct-field textarea:focus {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+[data-theme="light"] .ask-direct-hint {
+    color: #64748b;
+}
+
+[data-theme="light"] .ask-direct-checkbox {
+    color: #334155;
+}
+
+[data-theme="light"] .ask-direct-error {
+    background: #fef2f2;
+    border-color: rgba(220, 38, 38, 0.28);
+}
+
+[data-theme="light"] body.slick-theme .ask-direct-error-msg,
+[data-theme="light"] .ask-direct-error-msg {
+    color: #991b1b;
+}
+
+[data-theme="light"] .ask-direct-fallback {
+    color: #1d4ed8;
+}
+
+[data-theme="light"] .ask-direct-fallback:hover {
+    color: #1e3a8a;
+}
+
+[data-theme="light"] .ask-direct-actions {
+    border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .ask-direct-cancel {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #334155;
+}
+
+[data-theme="light"] .ask-direct-cancel:hover {
+    background: rgba(15, 23, 42, 0.09);
+    color: #0f172a;
+}
+
+[data-theme="light"] .ask-direct-success-icon {
+    background: #dcfce7;
+    border-color: rgba(22, 163, 74, 0.3);
+    color: #15803d;
+}
+
+[data-theme="light"] body.slick-theme .ask-direct-success-title,
+[data-theme="light"] .ask-direct-success-title {
+    color: #0f172a;
+}
+
+[data-theme="light"] body.slick-theme .ask-direct-success-text,
+[data-theme="light"] .ask-direct-success-text {
+    color: #384860;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 640px) {
     .agent-page {
         padding: 0.5rem 0.75rem 0.5rem;
+    }
+
+    .agent-topbar {
+        padding: 0.25rem 0.15rem 0.55rem;
+    }
+
+    .ask-direct-btn {
+        padding: 0.38rem 0.8rem;
+        font-size: 0.78rem;
+    }
+
+    .ask-direct-row {
+        grid-template-columns: 1fr;
+    }
+
+    .ask-direct-actions,
+    .ask-direct-success-actions {
+        flex-wrap: wrap;
     }
 
     .agent-avatar {

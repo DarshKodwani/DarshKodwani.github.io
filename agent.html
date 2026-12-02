@@ -48,6 +48,18 @@
 
     <div class="container-fluid">
         <div class="agent-page">
+            <!-- Interface header -->
+            <div class="agent-topbar">
+                <span class="agent-topbar__badge">
+                    <span class="agent-topbar__dot" aria-hidden="true"></span>
+                    AI Assistant
+                </span>
+                <button type="button" class="ask-direct-btn" id="askDirectHeaderBtn" onclick="openAskDirect({ fromReply: false })">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <span>Ask me directly</span>
+                </button>
+            </div>
+
             <!-- Avatar focal point -->
             <div class="avatar-stage" id="avatarStage">
                 <div class="avatar-container" id="avatarContainer">
@@ -73,6 +85,12 @@
                 </div>
                 <div class="typing-dots" id="typingDots" style="display:none;">
                     <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+                <div class="direct-followup" id="directFollowup" hidden>
+                    <button type="button" class="direct-followup-btn" id="askDirectFollowupBtn" onclick="openAskDirect({ fromReply: true })">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <span>Want my direct take? Send this to me</span>
+                    </button>
                 </div>
             </div>
 
@@ -309,6 +327,84 @@
         </div>
     </div>
 
+    <!-- ============================================================
+         "Ask me directly" modal
+         ============================================================ -->
+    <div class="hiw-overlay ask-direct-overlay" id="askDirectOverlay" hidden onclick="closeAskDirectFromOverlay(event)">
+        <div class="hiw-modal ask-direct-modal" role="dialog" aria-modal="true" aria-labelledby="askDirectTitle" aria-describedby="askDirectIntro">
+            <div class="hiw-header">
+                <h2 id="askDirectTitle">Ask me directly</h2>
+                <button type="button" class="hiw-close" onclick="closeAskDirect()" aria-label="Close">&times;</button>
+            </div>
+            <p class="hiw-intro" id="askDirectIntro">
+                Want an answer directly from me instead of my AI? Send your question below and it goes straight to my inbox.
+            </p>
+
+            <form id="askDirectForm" class="ask-direct-form" novalidate onsubmit="submitAskDirect(event)">
+                <div class="ask-direct-row">
+                    <div class="ask-direct-field">
+                        <label for="askDirectName">Your name <span class="ask-direct-req" aria-hidden="true">*</span></label>
+                        <input type="text" id="askDirectName" name="name" required maxlength="120" autocomplete="name" placeholder="Your name">
+                    </div>
+                    <div class="ask-direct-field">
+                        <label for="askDirectEmail">Your email <span class="ask-direct-req" aria-hidden="true">*</span></label>
+                        <input type="email" id="askDirectEmail" name="email" required maxlength="200" autocomplete="email" placeholder="you@example.com" aria-describedby="askDirectEmailHint">
+                        <span class="ask-direct-hint" id="askDirectEmailHint">So I can reply to you</span>
+                    </div>
+                </div>
+
+                <div class="ask-direct-field">
+                    <div class="ask-direct-label-row">
+                        <label for="askDirectQuestion">Your question <span class="ask-direct-req" aria-hidden="true">*</span></label>
+                        <span class="ask-direct-count" id="askDirectCount" aria-live="polite">0 / 4000</span>
+                    </div>
+                    <textarea id="askDirectQuestion" name="question" required minlength="5" maxlength="4000" rows="4" placeholder="What would you like to ask me?"></textarea>
+                </div>
+
+                <div class="ask-direct-context" id="askDirectContextWrap" hidden>
+                    <label class="ask-direct-checkbox" for="askDirectIncludeContext">
+                        <input type="checkbox" id="askDirectIncludeContext" name="includeContext">
+                        <span>Include my conversation with the AI for context</span>
+                    </label>
+                </div>
+
+                <div class="ask-direct-honeypot" aria-hidden="true">
+                    <label for="askDirectWebsite">Website</label>
+                    <input type="text" id="askDirectWebsite" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="ask-direct-error" id="askDirectError" role="alert" hidden>
+                    <p class="ask-direct-error-msg" id="askDirectErrorMsg"></p>
+                    <a class="ask-direct-fallback" id="askDirectFallbackLink" href="mailto:darshkodwani13@gmail.com" hidden>
+                        Email me directly at darshkodwani13@gmail.com
+                    </a>
+                </div>
+
+                <div class="ask-direct-actions">
+                    <button type="button" class="ask-direct-cancel" onclick="closeAskDirect()">Cancel</button>
+                    <button type="submit" class="ask-direct-submit" id="askDirectSubmitBtn">
+                        <span class="ask-direct-spinner" aria-hidden="true"></span>
+                        <span id="askDirectSubmitLabel">Send question</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="ask-direct-success" id="askDirectSuccess" hidden role="status" aria-live="polite">
+                <div class="ask-direct-success-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <h3 class="ask-direct-success-title">Message sent</h3>
+                <p class="ask-direct-success-text">
+                    Sent. Your question is in my inbox and I will reply by email.
+                </p>
+                <div class="ask-direct-success-actions">
+                    <button type="button" class="ask-direct-cancel" onclick="resetAskDirectForAnother()">Ask another question</button>
+                    <button type="button" class="ask-direct-submit" id="askDirectDoneCloseBtn" onclick="closeAskDirect()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <script>
 // ============================================================
 // CONFIGURATION
@@ -379,6 +475,319 @@ function closeHowItWorksFromOverlay(event) {
 
 function hiwKeyHandler(event) {
     if (event.key === 'Escape') closeHowItWorks();
+}
+
+// ============================================================
+// "Ask me directly" modal
+// ============================================================
+let askDirectCloseTimer = null;
+let askDirectTriggerEl = null;
+let isSubmittingAskDirect = false;
+let lastPrefilledQuestion = '';
+
+function hasUserQuestions() {
+    return conversationHistory.some((msg) => msg.role === 'user');
+}
+
+function getLastUserQuestion() {
+    for (let i = conversationHistory.length - 1; i >= 0; i--) {
+        if (conversationHistory[i].role === 'user') {
+            return conversationHistory[i].content;
+        }
+    }
+    return '';
+}
+
+function getContextConversation() {
+    const firstUserIdx = conversationHistory.findIndex((msg) => msg.role === 'user');
+    if (firstUserIdx === -1) return [];
+    return conversationHistory
+        .slice(firstUserIdx)
+        .filter((msg) => (msg.role === 'user' || msg.role === 'assistant') && typeof msg.content === 'string')
+        .slice(-10)
+        .map((msg) => ({ role: msg.role, content: msg.content }));
+}
+
+function updateAskDirectCount() {
+    const questionEl = document.getElementById('askDirectQuestion');
+    const countEl = document.getElementById('askDirectCount');
+    if (!questionEl || !countEl) return;
+    countEl.textContent = `${questionEl.value.length} / 4000`;
+}
+
+function clearAskDirectError() {
+    const errorBox = document.getElementById('askDirectError');
+    const errorMsg = document.getElementById('askDirectErrorMsg');
+    const fallbackLink = document.getElementById('askDirectFallbackLink');
+    if (errorBox) errorBox.hidden = true;
+    if (errorMsg) errorMsg.textContent = '';
+    if (fallbackLink) fallbackLink.hidden = true;
+}
+
+function buildMailtoFallback(name, email, question) {
+    const subject = 'Question from your website';
+    const lines = [];
+    if (question) lines.push(question);
+    if (name || email) {
+        lines.push('');
+        lines.push(`From: ${name || 'Website visitor'}${email ? ` (${email})` : ''}`);
+    }
+    const body = lines.join('\n').slice(0, 1500);
+    return `mailto:darshkodwani13@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function showAskDirectError(message, fallbackParams = null) {
+    const errorBox = document.getElementById('askDirectError');
+    const errorMsg = document.getElementById('askDirectErrorMsg');
+    const fallbackLink = document.getElementById('askDirectFallbackLink');
+    if (!errorBox || !errorMsg) return;
+
+    errorMsg.textContent = message;
+    if (fallbackLink) {
+        if (fallbackParams) {
+            fallbackLink.href = buildMailtoFallback(
+                fallbackParams.name,
+                fallbackParams.email,
+                fallbackParams.question
+            );
+            fallbackLink.hidden = false;
+        } else {
+            fallbackLink.hidden = true;
+        }
+    }
+    errorBox.hidden = false;
+}
+
+function setAskDirectSubmitting(submitting) {
+    isSubmittingAskDirect = submitting;
+    const submitBtn = document.getElementById('askDirectSubmitBtn');
+    const submitLabel = document.getElementById('askDirectSubmitLabel');
+    const form = document.getElementById('askDirectForm');
+    if (submitBtn) {
+        submitBtn.disabled = submitting;
+        submitBtn.classList.toggle('is-loading', submitting);
+    }
+    if (submitLabel) {
+        submitLabel.textContent = submitting ? 'Sending...' : 'Send question';
+    }
+    if (form) {
+        form.querySelectorAll('input, textarea').forEach((field) => {
+            if (field.id !== 'askDirectWebsite') field.disabled = submitting;
+        });
+    }
+}
+
+function openAskDirect(options = {}) {
+    const overlay = document.getElementById('askDirectOverlay');
+    if (!overlay) return;
+
+    const hiwOverlay = document.getElementById('hiwOverlay');
+    if (hiwOverlay && !hiwOverlay.hidden) closeHowItWorks();
+
+    if (askDirectCloseTimer) {
+        clearTimeout(askDirectCloseTimer);
+        askDirectCloseTimer = null;
+    }
+
+    askDirectTriggerEl = document.activeElement;
+
+    const form = document.getElementById('askDirectForm');
+    const intro = document.getElementById('askDirectIntro');
+    const successEl = document.getElementById('askDirectSuccess');
+    const nameEl = document.getElementById('askDirectName');
+    const emailEl = document.getElementById('askDirectEmail');
+    const questionEl = document.getElementById('askDirectQuestion');
+    const contextWrap = document.getElementById('askDirectContextWrap');
+    const includeContextEl = document.getElementById('askDirectIncludeContext');
+    const userInput = document.getElementById('userInput');
+
+    if (form) form.hidden = false;
+    if (intro) intro.hidden = false;
+    if (successEl) successEl.hidden = true;
+    clearAskDirectError();
+    setAskDirectSubmitting(false);
+
+    const fromReply = Boolean(options.fromReply);
+    const currentInput = userInput ? userInput.value.trim() : '';
+    const lastQuestion = getLastUserQuestion();
+
+    if (questionEl) {
+        if (fromReply && lastQuestion) {
+            questionEl.value = lastQuestion;
+            lastPrefilledQuestion = lastQuestion;
+        } else {
+            const candidate = currentInput || lastQuestion;
+            if (candidate && (!questionEl.value.trim() || questionEl.value === lastPrefilledQuestion)) {
+                questionEl.value = candidate;
+                lastPrefilledQuestion = candidate;
+            }
+        }
+        updateAskDirectCount();
+    }
+
+    const hasHistory = hasUserQuestions();
+    if (contextWrap) contextWrap.hidden = !hasHistory;
+    if (includeContextEl) includeContextEl.checked = hasHistory && fromReply;
+
+    overlay.hidden = false;
+    requestAnimationFrame(() => overlay.classList.add('open'));
+    document.addEventListener('keydown', askDirectKeyHandler);
+
+    setTimeout(() => {
+        if (nameEl && !nameEl.value.trim()) {
+            nameEl.focus();
+        } else if (emailEl && !emailEl.value.trim()) {
+            emailEl.focus();
+        } else if (questionEl) {
+            questionEl.focus();
+        }
+    }, 50);
+}
+
+function closeAskDirect() {
+    const overlay = document.getElementById('askDirectOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    document.removeEventListener('keydown', askDirectKeyHandler);
+    askDirectCloseTimer = setTimeout(() => {
+        overlay.hidden = true;
+        askDirectCloseTimer = null;
+        if (askDirectTriggerEl && typeof askDirectTriggerEl.focus === 'function') {
+            askDirectTriggerEl.focus();
+        }
+    }, 180);
+}
+
+function closeAskDirectFromOverlay(event) {
+    if (event.target && event.target.id === 'askDirectOverlay') closeAskDirect();
+}
+
+function askDirectKeyHandler(event) {
+    if (event.key === 'Escape') closeAskDirect();
+}
+
+function resetAskDirectForAnother() {
+    const form = document.getElementById('askDirectForm');
+    const intro = document.getElementById('askDirectIntro');
+    const successEl = document.getElementById('askDirectSuccess');
+    const questionEl = document.getElementById('askDirectQuestion');
+    const contextWrap = document.getElementById('askDirectContextWrap');
+    const includeContextEl = document.getElementById('askDirectIncludeContext');
+
+    clearAskDirectError();
+    setAskDirectSubmitting(false);
+    if (form) form.hidden = false;
+    if (intro) intro.hidden = false;
+    if (successEl) successEl.hidden = true;
+    if (questionEl) {
+        questionEl.value = '';
+        lastPrefilledQuestion = '';
+        updateAskDirectCount();
+        questionEl.focus();
+    }
+    const hasHistory = hasUserQuestions();
+    if (contextWrap) contextWrap.hidden = !hasHistory;
+    if (includeContextEl) includeContextEl.checked = false;
+}
+
+async function submitAskDirect(event) {
+    event.preventDefault();
+    if (isSubmittingAskDirect) return;
+
+    clearAskDirectError();
+
+    const nameEl = document.getElementById('askDirectName');
+    const emailEl = document.getElementById('askDirectEmail');
+    const questionEl = document.getElementById('askDirectQuestion');
+    const includeContextEl = document.getElementById('askDirectIncludeContext');
+    const websiteEl = document.getElementById('askDirectWebsite');
+
+    const name = nameEl ? nameEl.value.trim() : '';
+    const email = emailEl ? emailEl.value.trim() : '';
+    const question = questionEl ? questionEl.value.trim() : '';
+    const website = websiteEl ? websiteEl.value : '';
+
+    if (!name) {
+        showAskDirectError('Please enter your name.');
+        if (nameEl) nameEl.focus();
+        return;
+    }
+    if (name.length > 120) {
+        showAskDirectError('Please keep your name under 120 characters.');
+        if (nameEl) nameEl.focus();
+        return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAskDirectError('Please enter a valid email address so I can reply to you.');
+        if (emailEl) emailEl.focus();
+        return;
+    }
+    if (email.length > 200) {
+        showAskDirectError('Please keep your email under 200 characters.');
+        if (emailEl) emailEl.focus();
+        return;
+    }
+    if (question.length < 5) {
+        showAskDirectError('Please write at least 5 characters for your question.');
+        if (questionEl) questionEl.focus();
+        return;
+    }
+    if (question.length > 4000) {
+        showAskDirectError('Please keep your question under 4,000 characters.');
+        if (questionEl) questionEl.focus();
+        return;
+    }
+
+    const includeContext = hasUserQuestions() && Boolean(includeContextEl && includeContextEl.checked);
+    const payload = {
+        name,
+        email,
+        question,
+        includeContext,
+        conversation: includeContext ? getContextConversation() : [],
+        website,
+    };
+
+    setAskDirectSubmitting(true);
+
+    try {
+        const response = await fetch(`${WORKER_URL}/ask-darsh`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data || data.ok !== true) {
+            const msg = (data && typeof data.error === 'string' && data.error.trim())
+                ? data.error.trim()
+                : 'I could not send your question right now. Please try again or email me directly.';
+            throw new Error(msg);
+        }
+
+        const form = document.getElementById('askDirectForm');
+        const intro = document.getElementById('askDirectIntro');
+        const successEl = document.getElementById('askDirectSuccess');
+        const doneCloseBtn = document.getElementById('askDirectDoneCloseBtn');
+
+        if (questionEl) {
+            questionEl.value = '';
+            lastPrefilledQuestion = '';
+            updateAskDirectCount();
+        }
+        if (form) form.hidden = true;
+        if (intro) intro.hidden = true;
+        if (successEl) successEl.hidden = false;
+        if (doneCloseBtn) doneCloseBtn.focus();
+    } catch (err) {
+        const fallbackMsg = 'I could not send your question right now. Please try again or email me directly.';
+        const message = (err && err.message && err.message !== 'Failed to fetch')
+            ? err.message
+            : fallbackMsg;
+        showAskDirectError(message, { name, email, question });
+    } finally {
+        setAskDirectSubmitting(false);
+    }
 }
 
 // ============================================================
@@ -1113,23 +1522,37 @@ function askSuggestion(btn) {
     sendMessage();
 }
 
-function showResponse(text) {
+function showResponse(text, options = {}) {
     const responseText = document.getElementById('responseText');
     const typingDots = document.getElementById('typingDots');
+    const directFollowup = document.getElementById('directFollowup');
     typingDots.style.display = 'none';
 
     // Fade out, swap text, fade in
     responseText.classList.remove('visible');
+    if (directFollowup) {
+        directFollowup.classList.remove('visible');
+        directFollowup.hidden = true;
+    }
     setTimeout(() => {
         responseText.textContent = text;
         responseText.classList.add('visible');
+        if (directFollowup && options.showDirectFollowup && hasUserQuestions()) {
+            directFollowup.hidden = false;
+            requestAnimationFrame(() => directFollowup.classList.add('visible'));
+        }
     }, 200);
 }
 
 function showThinking() {
     const responseText = document.getElementById('responseText');
     const typingDots = document.getElementById('typingDots');
+    const directFollowup = document.getElementById('directFollowup');
     responseText.classList.remove('visible');
+    if (directFollowup) {
+        directFollowup.classList.remove('visible');
+        directFollowup.hidden = true;
+    }
     setTimeout(() => {
         typingDots.style.display = 'flex';
     }, 200);
@@ -1181,11 +1604,11 @@ async function sendMessage() {
         const reply = data.choices[0].message.content;
 
         conversationHistory.push({ role: 'assistant', content: reply });
-        showResponse(reply);
+        showResponse(reply, { showDirectFollowup: true });
         speakText(reply);
 
     } catch (err) {
-        showResponse(`Sorry, I'm having trouble connecting right now. You can reach Darsh directly at darshkodwani13@gmail.com.`);
+        showResponse(`Sorry, I'm having trouble connecting right now. You can send your question directly to my inbox below or email me at darshkodwani13@gmail.com.`, { showDirectFollowup: true });
     }
 
     // Re-enable input
@@ -1205,6 +1628,11 @@ document.addEventListener('DOMContentLoaded', () => {
         textarea.style.height = 'auto';
         textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
     });
+
+    const askDirectQuestion = document.getElementById('askDirectQuestion');
+    if (askDirectQuestion) {
+        askDirectQuestion.addEventListener('input', updateAskDirectCount);
+    }
 
     // Prime speech during direct user interactions for Safari/iOS reliability.
     ['touchstart', 'pointerdown', 'click', 'keydown'].forEach((eventName) => {
