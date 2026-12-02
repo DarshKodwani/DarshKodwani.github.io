@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Ask Darsh's AI — an interactive AI assistant trained on Dr Darsh Kodwani's background, research, and professional experience.">
+    <meta name="description" content="Ask my AI assistant about my background, research, and professional experience.">
     <meta property="og:title" content="Ask My AI — Darsh Kodwani">
-    <meta property="og:description" content="Chat with an AI trained on Darsh's career, research, and expertise.">
+    <meta property="og:description" content="Chat with my AI assistant about my career, research, and expertise.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.darshkodwani.com/agent.html">
     <meta property="og:image" content="https://www.darshkodwani.com/Images/DK_new.jpg">
@@ -118,7 +118,7 @@
                         </button>
                     </div>
                 </div>
-                <p class="input-disclaimer">AI responses are based on Darsh's public profile and may not capture every detail.</p>
+                <p class="input-disclaimer">AI responses are based on my public profile and may not capture every detail.</p>
             </div>
         </div>
     </div>
@@ -133,7 +133,7 @@
                 <button type="button" class="hiw-close" onclick="closeHowItWorks()" aria-label="Close">&times;</button>
             </div>
             <p class="hiw-intro">
-                You're talking to a multi-agent system I built. Two response modes &mdash; pick a tab to see how each one is wired up.
+                You're talking to a multi-agent system I built. It has two response modes. Pick a tab to see how each one works.
             </p>
             <div class="hiw-tabs" role="tablist">
                 <button type="button" class="hiw-tab active" data-tab="quick" role="tab" onclick="setHiwTab('quick')">Quick mode</button>
@@ -288,7 +288,7 @@
                     </svg>
                 </div>
                 <p class="hiw-explain">
-                    Detailed mode runs two sub-agents in parallel. The RAG agent embeds your question with <code>text-embedding-3-small</code>, queries a Cloudflare Vectorize index of my CV + blog posts, and returns <em>raw</em> chunks (no intermediate summarisation, so the orchestrator never loses signal). The web agent fires two Tavily searches simultaneously &mdash; one targeted at LinkedIn / ArXiv / Medium, one general. The orchestrator fuses both, prefers RAG when sources disagree, and writes the final answer.
+                    Detailed mode runs two sub-agents in parallel. The RAG agent embeds your question with <code>text-embedding-3-small</code>, queries a Cloudflare Vectorize index of my CV + blog posts, and returns <em>raw</em> chunks (no intermediate summarisation, so the orchestrator never loses signal). The web agent runs two Tavily searches at the same time: one targeted at LinkedIn, ArXiv, and Medium, and one general search. The orchestrator combines both, prefers RAG when sources disagree, and writes the final answer.
                 </p>
             </div>
 
