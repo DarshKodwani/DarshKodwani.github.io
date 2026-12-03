@@ -9,3 +9,6 @@ _*.txt
 !.env.example
 worker/
 wrangler.jsonc
+node_modules/
+tools/**/dist/
+tools/**/.vite/
