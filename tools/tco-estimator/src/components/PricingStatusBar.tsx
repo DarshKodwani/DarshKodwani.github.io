@@ -29,7 +29,7 @@ export function PricingStatusBar({
   onRefresh,
   onHelp,
 }: PricingStatusBarProps) {
-  const [showSources, setShowSources] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -41,69 +41,62 @@ export function PricingStatusBar({
   const formattedTime = formatSnapshotTimestamp(snapshot.fetchedAt);
   const relativeAge = formatRelativeAge(snapshot.fetchedAt, nowMs);
 
-  const badgeLabel =
-    origin === 'refreshed'
-      ? 'Live refreshed'
-      : origin === 'cached'
-        ? 'Live cached'
-        : origin === 'stale'
-          ? 'Cached (stale)'
-          : 'Bundled baseline';
-
-  const badgeClass =
+  const statusLabel =
     origin === 'refreshed' || origin === 'cached'
-      ? 'tco-badge tco-badge--live'
+      ? 'Live prices'
       : origin === 'stale'
-        ? 'tco-badge tco-badge--warn'
-        : 'tco-badge tco-badge--base';
+        ? 'Cached prices'
+        : 'Bundled prices';
+
+  const pillClass =
+    origin === 'refreshed' || origin === 'cached'
+      ? 'tco-status-pill tco-status-pill--live'
+      : origin === 'stale'
+        ? 'tco-status-pill tco-status-pill--warn'
+        : 'tco-status-pill tco-status-pill--base';
 
   const gbpRate = snapshot.fx.rates.GBP;
   const eurRate = snapshot.fx.rates.EUR;
 
   return (
-    <section className="tco-freshness" aria-label="Pricing and exchange rate data status">
-      <div className="tco-freshness__main">
-        <div className="tco-freshness__info">
-          <div className="tco-freshness__row">
-            <span className={badgeClass}>
-              <span className="tco-badge__dot" aria-hidden="true" />
-              {badgeLabel}
-            </span>
-            <span className="tco-freshness__time">
-              Prices &amp; FX taken <strong>{formattedTime}</strong>
-              {relativeAge ? ` (${relativeAge})` : ''}
-            </span>
-            <button
-              type="button"
-              className="tco-q"
-              onClick={() => onHelp('pricingFreshness')}
-              aria-label="Explain live pricing and FX data"
-            >
-              ?
-            </button>
-          </div>
-          <div className="tco-freshness__meta">
-            <span>
-              {snapshot.models.length} models · 1 USD = £{gbpRate?.toFixed(2) ?? '0.79'} · €
-              {eurRate?.toFixed(2) ?? '0.92'} ({snapshot.fx.source})
-            </span>
-            {snapshot.sources.length > 0 && (
-              <button
-                type="button"
-                className="tco-link-btn"
-                onClick={() => setShowSources((s) => !s)}
-                aria-expanded={showSources}
-              >
-                {showSources ? 'Hide sources' : `View ${snapshot.sources.length} sources`}
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="tco-freshness__actions">
+    <section className="tco-strip" aria-label="Pricing and exchange rate status">
+      <div className="tco-strip__row">
+        <div className="tco-strip__left">
+          <span className={pillClass}>
+            <span className="tco-status-pill__dot" aria-hidden="true" />
+            {statusLabel}
+          </span>
+          <span className="tco-strip__dot" aria-hidden="true">
+            ·
+          </span>
+          <span className="tco-strip__age" title={`Taken ${formattedTime}`}>
+            Updated {relativeAge || formattedTime}
+          </span>
+          <span className="tco-strip__dot" aria-hidden="true">
+            ·
+          </span>
           <button
             type="button"
-            className="tco-btn tco-btn--primary"
+            className="tco-strip__toggle"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((prev) => !prev)}
+          >
+            FX &amp; sources {expanded ? '▴' : '▾'}
+          </button>
+          <button
+            type="button"
+            className="tco-q tco-q--sm"
+            onClick={() => onHelp('pricingFreshness')}
+            aria-label="Explain live pricing and FX data"
+          >
+            ?
+          </button>
+        </div>
+
+        <div className="tco-strip__right">
+          <button
+            type="button"
+            className="tco-btn tco-btn--sm tco-btn--primary"
             onClick={onRefresh}
             disabled={isRefreshing || inCooldown}
             title={
@@ -115,7 +108,7 @@ export function PricingStatusBar({
             {isRefreshing ? (
               <>
                 <span className="tco-spinner" aria-hidden="true" />
-                Checking latest prices...
+                Checking...
               </>
             ) : inCooldown ? (
               `Next refresh in ${formatCooldownRemaining(cooldownSeconds)}`
@@ -126,35 +119,46 @@ export function PricingStatusBar({
         </div>
       </div>
 
-      {inCooldown && nextRefreshAt && !notice && (
-        <p className="tco-freshness__cooldown" role="status">
-          Shared cache was updated {relativeAge || 'recently'} and holds for 24 hours. Next refresh
-          available at {formatSnapshotTimestamp(nextRefreshAt)}.
-        </p>
-      )}
-
       {notice && (
         <p
-          className={`tco-notice tco-notice--${notice.tone}`}
+          className={`tco-strip__notice tco-notice--${notice.tone}`}
           role={notice.tone === 'warning' ? 'alert' : 'status'}
         >
           {notice.text}
         </p>
       )}
 
-      {showSources && snapshot.sources.length > 0 && (
-        <div className="tco-sources-list">
-          {snapshot.sources.map((src) => (
-            <a
-              key={src.url}
-              href={src.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tco-source-chip"
-            >
-              {src.title} ↗
-            </a>
-          ))}
+      {expanded && (
+        <div className="tco-strip__details">
+          <div className="tco-strip__details-meta">
+            <span>
+              Snapshot timestamp: <strong>{formattedTime}</strong>
+            </span>
+            <span>
+              {snapshot.models.length} models · 1 USD = £{gbpRate?.toFixed(2) ?? '0.79'} · €
+              {eurRate?.toFixed(2) ?? '0.92'} ({snapshot.fx.source})
+            </span>
+            {inCooldown && nextRefreshAt && (
+              <span>
+                24-hour shared cooldown active until {formatSnapshotTimestamp(nextRefreshAt)}.
+              </span>
+            )}
+          </div>
+          {snapshot.sources.length > 0 && (
+            <div className="tco-sources-list">
+              {snapshot.sources.map((src) => (
+                <a
+                  key={src.url}
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tco-source-chip"
+                >
+                  {src.title} ↗
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </section>

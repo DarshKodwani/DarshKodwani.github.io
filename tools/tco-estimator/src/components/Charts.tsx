@@ -13,11 +13,18 @@ import type {
   TcoEvaluation,
 } from '../engine/types';
 
-const OPTION_COLOR: Record<DeploymentOptionId, string> = {
+export const OPTION_COLOR: Record<DeploymentOptionId, string> = {
   cloud: 'var(--opt-cloud)',
   sovereign: 'var(--opt-sovereign)',
   hybrid: 'var(--opt-hybrid)',
   onprem: 'var(--opt-onprem)',
+};
+
+export const OPTION_DISPLAY_LABEL: Record<DeploymentOptionId, { title: string; short: string }> = {
+  cloud: { title: 'Cloud API', short: 'Cloud API' },
+  hybrid: { title: 'Hybrid Cloud', short: 'Hybrid' },
+  onprem: { title: 'Sovereign On-Premises', short: 'On-Prem' },
+  sovereign: { title: 'Sovereign Cloud', short: 'Sovereign' },
 };
 
 function computeNiceStep(ymax: number): number {
@@ -35,6 +42,7 @@ interface BreakEvenChartProps {
   assumptions: AdvancedAssumptions;
   snapshot: PricingSnapshot;
   evaluation: TcoEvaluation;
+  optionIds: DeploymentOptionId[];
 }
 
 export function BreakEvenChart({
@@ -42,13 +50,13 @@ export function BreakEvenChart({
   assumptions,
   snapshot,
   evaluation,
+  optionIds,
 }: BreakEvenChartProps) {
   const chartData = useMemo(() => {
     const be = evaluation.breakEven.sustainedMultiplier;
     const kMin = Math.min(0.25, be ? be / 3 : 0.25);
     const kMax = Math.min(300, Math.max(10, be ? be * 2.5 : 10));
     const steps = 80;
-    const ids = evaluation.orderedOptionIds;
 
     const series: Record<DeploymentOptionId, Array<[number, number]>> = {
       cloud: [],
@@ -60,15 +68,17 @@ export function BreakEvenChart({
 
     for (let i = 0; i <= steps; i++) {
       const k = kMin * Math.pow(kMax / kMin, i / steps);
-      for (const id of ids) {
+      for (const id of optionIds) {
         const tot = calculateOption(id, scenario, assumptions, snapshot, k).total;
         series[id].push([k, tot]);
         if (tot > yMax) yMax = tot;
       }
     }
 
-    const step = computeNiceStep(yMax);
-    const yCeil = Math.ceil(yMax / step) * step;
+    // Add headroom so top curve never crowds top labels
+    const paddedMax = yMax * 1.12;
+    const step = computeNiceStep(paddedMax);
+    const yCeil = Math.ceil(paddedMax / step) * step;
 
     const baseTok = Math.max(1, evaluation.volume.steadyAnnualTokens);
     const xTicks: Array<{ k: number; tokens: number }> = [];
@@ -88,14 +98,14 @@ export function BreakEvenChart({
         : null;
 
     return { kMin, kMax, series, step, yCeil, xTicks, be, beVal };
-  }, [scenario, assumptions, snapshot, evaluation]);
+  }, [scenario, assumptions, snapshot, evaluation, optionIds]);
 
-  const W = 720;
-  const H = 320;
-  const ml = 78;
-  const mr = 86;
-  const mt = 20;
-  const mb = 44;
+  const W = 760;
+  const H = 330;
+  const ml = 82;
+  const mr = 98;
+  const mt = 28;
+  const mb = 46;
 
   const xPos = (k: number) =>
     ml + (Math.log(k / chartData.kMin) / Math.log(chartData.kMax / chartData.kMin)) * (W - ml - mr);
@@ -107,27 +117,26 @@ export function BreakEvenChart({
     yTicks.push(v);
   }
 
-  // Spread right-hand labels so they do not overlap
-  const endLabels = evaluation.orderedOptionIds
+  const endLabels = optionIds
     .map((id) => {
       const pts = chartData.series[id];
       const last = pts[pts.length - 1];
-      return { id, label: evaluation.options[id].shortName, y: yPos(last[1]) };
+      return { id, label: OPTION_DISPLAY_LABEL[id].short, y: yPos(last[1]) };
     })
     .sort((a, b) => a.y - b.y);
   for (let i = 1; i < endLabels.length; i++) {
-    if (endLabels[i].y - endLabels[i - 1].y < 16) {
-      endLabels[i].y = endLabels[i - 1].y + 16;
+    if (endLabels[i].y - endLabels[i - 1].y < 18) {
+      endLabels[i].y = endLabels[i - 1].y + 18;
     }
   }
 
   return (
     <div className="tco-chart-wrap">
       <div className="tco-legend">
-        {evaluation.orderedOptionIds.map((id) => (
+        {optionIds.map((id) => (
           <span key={id} className="tco-legend__item">
             <i style={{ background: OPTION_COLOR[id] }} />
-            {evaluation.options[id].name}
+            {OPTION_DISPLAY_LABEL[id].title}
           </span>
         ))}
       </div>
@@ -140,7 +149,7 @@ export function BreakEvenChart({
         {yTicks.map((v) => (
           <g key={v}>
             <line x1={ml} x2={W - mr} y1={yPos(v)} y2={yPos(v)} className="tco-gridline" />
-            <text x={ml - 8} y={yPos(v) + 4} textAnchor="end" className="tco-axis-text">
+            <text x={ml - 10} y={yPos(v) + 4} textAnchor="end" className="tco-axis-text">
               {formatMoney(v, sym)}
             </text>
           </g>
@@ -172,20 +181,12 @@ export function BreakEvenChart({
           Steady-state tokens per year (log scale)
         </text>
 
-        {/* Today line */}
-        <line
-          x1={xPos(1)}
-          x2={xPos(1)}
-          y1={mt}
-          y2={H - mb}
-          className="tco-today-line"
-        />
-        <text x={xPos(1) + 6} y={mt + 13} className="tco-today-label">
+        <line x1={xPos(1)} x2={xPos(1)} y1={mt} y2={H - mb} className="tco-today-line" />
+        <text x={xPos(1) + 6} y={mt - 8} className="tco-today-label">
           Today (1x)
         </text>
 
-        {/* Option curves */}
-        {evaluation.orderedOptionIds.map((id) => {
+        {optionIds.map((id) => {
           const d = chartData.series[id]
             .map(([k, v], i) => `${i === 0 ? 'M' : 'L'}${xPos(k).toFixed(1)},${yPos(v).toFixed(1)}`)
             .join(' ');
@@ -195,7 +196,7 @@ export function BreakEvenChart({
                 d={d}
                 fill="none"
                 stroke={OPTION_COLOR[id]}
-                strokeWidth={id === 'onprem' ? 3.2 : 2.4}
+                strokeWidth={id === 'onprem' ? 3.2 : 2.5}
                 strokeLinejoin="round"
               />
               <circle
@@ -209,11 +210,10 @@ export function BreakEvenChart({
           );
         })}
 
-        {/* Right labels */}
         {endLabels.map((lbl) => (
           <text
             key={lbl.id}
-            x={W - mr + 8}
+            x={W - mr + 10}
             y={lbl.y + 4}
             fill={OPTION_COLOR[lbl.id]}
             className="tco-series-label"
@@ -222,7 +222,6 @@ export function BreakEvenChart({
           </text>
         ))}
 
-        {/* Break-even callout */}
         {chartData.be !== null && chartData.beVal !== null && (
           <g>
             <circle
@@ -251,25 +250,26 @@ export function BreakEvenChart({
 interface CumulativeCashflowChartProps {
   evaluation: TcoEvaluation;
   horizonMonths: number;
+  optionIds: DeploymentOptionId[];
 }
 
 export function CumulativeCashflowChart({
   evaluation,
   horizonMonths,
+  optionIds,
 }: CumulativeCashflowChartProps) {
-  const W = 720;
-  const H = 320;
-  const ml = 78;
-  const mr = 86;
-  const mt = 20;
-  const mb = 44;
+  const W = 760;
+  const H = 330;
+  const ml = 82;
+  const mr = 98;
+  const mt = 28;
+  const mb = 46;
 
-  const yMaxRaw = Math.max(
-    ...evaluation.orderedOptionIds.map((id) => evaluation.options[id].total),
-    1,
-  );
-  const step = computeNiceStep(yMaxRaw);
-  const yCeil = Math.ceil(yMaxRaw / step) * step;
+  const yMaxRaw = Math.max(...optionIds.map((id) => evaluation.options[id].total), 1);
+  // Generous top headroom so curves sit well clear of top bounds
+  const paddedMax = yMaxRaw * 1.12;
+  const step = computeNiceStep(paddedMax);
+  const yCeil = Math.ceil(paddedMax / step) * step;
 
   const xPos = (monthIdx: number) =>
     ml + (monthIdx / Math.max(1, horizonMonths - 1)) * (W - ml - mr);
@@ -285,26 +285,26 @@ export function CumulativeCashflowChart({
     if (!xTicks.includes(m)) xTicks.push(m);
   }
 
-  const endLabels = evaluation.orderedOptionIds
+  const endLabels = optionIds
     .map((id) => ({
       id,
-      label: evaluation.options[id].shortName,
+      label: OPTION_DISPLAY_LABEL[id].short,
       y: yPos(evaluation.options[id].total),
     }))
     .sort((a, b) => a.y - b.y);
   for (let i = 1; i < endLabels.length; i++) {
-    if (endLabels[i].y - endLabels[i - 1].y < 16) {
-      endLabels[i].y = endLabels[i - 1].y + 16;
+    if (endLabels[i].y - endLabels[i - 1].y < 18) {
+      endLabels[i].y = endLabels[i - 1].y + 18;
     }
   }
 
   return (
     <div className="tco-chart-wrap">
       <div className="tco-legend">
-        {evaluation.orderedOptionIds.map((id) => (
+        {optionIds.map((id) => (
           <span key={id} className="tco-legend__item">
             <i style={{ background: OPTION_COLOR[id] }} />
-            {evaluation.options[id].name}
+            {OPTION_DISPLAY_LABEL[id].title}
           </span>
         ))}
       </div>
@@ -317,7 +317,7 @@ export function CumulativeCashflowChart({
         {yTicks.map((v) => (
           <g key={v}>
             <line x1={ml} x2={W - mr} y1={yPos(v)} y2={yPos(v)} className="tco-gridline" />
-            <text x={ml - 8} y={yPos(v) + 4} textAnchor="end" className="tco-axis-text">
+            <text x={ml - 10} y={yPos(v) + 4} textAnchor="end" className="tco-axis-text">
               {formatMoney(v, sym)}
             </text>
           </g>
@@ -347,7 +347,7 @@ export function CumulativeCashflowChart({
           Cumulative cash outflow (Month 1 to Month {horizonMonths})
         </text>
 
-        {evaluation.orderedOptionIds.map((id) => {
+        {optionIds.map((id) => {
           const pts = evaluation.options[id].cumulativeSpend;
           const d = pts
             .map((v, idx) => `${idx === 0 ? 'M' : 'L'}${xPos(idx).toFixed(1)},${yPos(v).toFixed(1)}`)
@@ -358,7 +358,7 @@ export function CumulativeCashflowChart({
               d={d}
               fill="none"
               stroke={OPTION_COLOR[id]}
-              strokeWidth={id === 'onprem' ? 3.2 : 2.4}
+              strokeWidth={id === 'onprem' ? 3.2 : 2.5}
               strokeLinejoin="round"
             />
           );
@@ -367,7 +367,7 @@ export function CumulativeCashflowChart({
         {endLabels.map((lbl) => (
           <text
             key={lbl.id}
-            x={W - mr + 8}
+            x={W - mr + 10}
             y={lbl.y + 4}
             fill={OPTION_COLOR[lbl.id]}
             className="tco-series-label"
